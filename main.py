@@ -75,9 +75,9 @@ model.fit(X_train, y_train)
 print("Model Training Completed!")
 
 
-# # Survival count
-# sns.countplot(x='Survived', data=df)
-# plt.show()
+# Survival count
+sns.countplot(x='Survived', data=df)
+plt.show()
 
 # # Correlation
 # sns.heatmap(df.corr(), annot=True)
