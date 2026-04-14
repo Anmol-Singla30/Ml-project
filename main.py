@@ -47,8 +47,16 @@ plt.title("Correlation Heatmap")
 plt.savefig("correlation_heatmap.png")
 
 
-# # Encode categorical
-# df = pd.get_dummies(df, columns=['Sex', 'Embarked'], drop_first=True)
+print("\nFeature Engineering...")
+
+# Create Family Size feature
+df['FamilySize'] = df['SibSp'] + df['Parch'] + 1
+
+# Drop unnecessary columns
+df.drop(columns=['Name', 'Ticket', 'PassengerId'], inplace=True)
+
+print("\nColumns after Feature Engineering:")
+print(df.columns)
 
 # import matplotlib.pyplot as plt
 # import seaborn as sns
