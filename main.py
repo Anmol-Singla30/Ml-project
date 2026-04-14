@@ -28,3 +28,8 @@ plt.show()
 # Correlation
 sns.heatmap(df.corr(), annot=True)
 plt.show()
+# Create Family Size feature
+df['FamilySize'] = df['SibSp'] + df['Parch'] + 1
+
+# Drop unnecessary columns
+df.drop(columns=['Name', 'Ticket', 'PassengerId'], inplace=True)
