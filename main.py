@@ -58,8 +58,22 @@ df.drop(columns=['Name', 'Ticket', 'PassengerId'], inplace=True)
 print("\nColumns after Feature Engineering:")
 print(df.columns)
 
-# import matplotlib.pyplot as plt
-# import seaborn as sns
+print("\nTraining Model...")
+
+X = df.drop('Survived', axis=1)
+y = df['Survived']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train model
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+
+print("Model Training Completed!")
+
 
 # # Survival count
 # sns.countplot(x='Survived', data=df)
