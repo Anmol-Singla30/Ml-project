@@ -17,3 +17,14 @@ df.drop(columns=['Cabin'], inplace=True)
 
 # Encode categorical
 df = pd.get_dummies(df, columns=['Sex', 'Embarked'], drop_first=True)
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Survival count
+sns.countplot(x='Survived', data=df)
+plt.show()
+
+# Correlation
+sns.heatmap(df.corr(), annot=True)
+plt.show()
