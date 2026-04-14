@@ -17,8 +17,19 @@ print("\nStatistical Summary:")
 print(df.describe())
 
 # Fill missing values
-# df['Age'].fillna(df['Age'].median(), inplace=True)
-# df['Embarked'].fillna(df['Embarked'].mode()[0], inplace=True)
+df['Age'].fillna(df['Age'].median(), inplace=True)
+
+# Fill Embarked with mode
+df['Embarked'].fillna(df['Embarked'].mode()[0], inplace=True)
+
+# Drop Cabin (too many missing values)
+df.drop(columns=['Cabin'], inplace=True)
+
+# Convert categorical to numerical
+df = pd.get_dummies(df, columns=['Sex', 'Embarked'], drop_first=True)
+
+print("\nAfter Preprocessing:")
+print(df.info())
 
 # # Drop Cabin (too many missing)
 # df.drop(columns=['Cabin'], inplace=True)
