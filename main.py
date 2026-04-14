@@ -31,8 +31,21 @@ df = pd.get_dummies(df, columns=['Sex', 'Embarked'], drop_first=True)
 print("\nAfter Preprocessing:")
 print(df.info())
 
-# # Drop Cabin (too many missing)
-# df.drop(columns=['Cabin'], inplace=True)
+
+print("\nPerforming EDA...")
+
+# Survival count
+plt.figure()
+sns.countplot(x='Survived', data=df)
+plt.title("Survival Count")
+plt.savefig("survival_count.png")
+
+# Correlation heatmap
+plt.figure(figsize=(10, 6))
+sns.heatmap(df.corr(), annot=True, fmt=".2f")
+plt.title("Correlation Heatmap")
+plt.savefig("correlation_heatmap.png")
+
 
 # # Encode categorical
 # df = pd.get_dummies(df, columns=['Sex', 'Embarked'], drop_first=True)
